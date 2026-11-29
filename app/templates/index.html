@@ -51,6 +51,64 @@
       </div>
     </section>
 
+    <!-- 冲洗排单 -->
+    <section id="develop-view" class="card hidden">
+      <h2>冲洗排单（显影盘 → 停显盘，每盘一次一条）</h2>
+      <p class="hint">
+        时刻均从本批开始计整秒；处理时长填正整数秒。最多排 6 条。
+        显影一结束必须立刻移入停显盘。填当前秒数重排，未入盘试条排在当前或之后，
+        满足各自时限并使整批最早结束。
+      </p>
+
+      <div class="row dev-current-row">
+        <label>当前秒数
+          <input id="dev-current" type="number" min="0" step="1" value="0">
+        </label>
+        <button id="dev-replan" class="primary" type="button">按当前秒重排</button>
+        <span id="dev-summary" class="msg"></span>
+      </div>
+      <div id="dev-banner" class="advice hidden" aria-live="polite"></div>
+
+      <h3>新增试条</h3>
+      <div class="dev-form">
+        <label>条号
+          <input id="dev-label" type="text" maxlength="40" placeholder="如 A-1">
+        </label>
+        <label>显影泡多久（秒）
+          <input id="dev-dev-sec" type="number" min="1" step="1" value="5">
+        </label>
+        <label>停显泡多久（秒）
+          <input id="dev-stop-sec" type="number" min="1" step="1" value="3">
+        </label>
+        <label>最早可入显影（秒）
+          <input id="dev-earliest" type="number" min="0" step="1" value="0">
+        </label>
+        <label>最晚须离停显（秒）
+          <input id="dev-latest" type="number" min="0" step="1" value="60">
+        </label>
+        <button id="dev-add" type="button">加入本批</button>
+      </div>
+      <div class="row"><span id="dev-form-msg" class="msg"></span></div>
+
+      <h3>本批试条与排单</h3>
+      <div class="table-wrap">
+        <table id="dev-table" class="dev-table">
+          <thead>
+            <tr>
+              <th>条号</th>
+              <th>显影/停显（秒）</th>
+              <th>时限（最早入 / 最晚离）</th>
+              <th>入盘</th>
+              <th>换盘</th>
+              <th>离盘</th>
+              <th>状态 / 操作</th>
+            </tr>
+          </thead>
+          <tbody id="dev-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
     <p id="toast" class="toast hidden"></p>
   </main>
 

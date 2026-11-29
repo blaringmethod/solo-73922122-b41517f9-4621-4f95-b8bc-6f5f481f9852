@@ -184,3 +184,45 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 
 .clock { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+/* 冲洗排单 */
+.dev-current-row label { display: inline-flex; align-items: center; gap: 8px; }
+.dev-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+  align-items: end;
+}
+.dev-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.dev-form input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 15px;
+}
+.dev-form button { height: 38px; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.dev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel-2);
+}
+.dev-table th, .dev-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.dev-table th { color: var(--muted); font-weight: 600; }
+.dev-table tbody tr:last-child td { border-bottom: none; }
+.dev-table tr.registered { background: rgba(76, 175, 125, .08); }
+.dev-table tr.unscheduled { color: var(--muted); }
+.dev-table td button { padding: 5px 10px; margin-right: 6px; font-size: 13px; }
+.dev-table .badge { white-space: nowrap; }

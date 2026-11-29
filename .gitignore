@@ -1,4 +1,5 @@
 .venv/
+.pylibs/
 .bootstrap/
 __pycache__/
 *.pyc
@@ -6,3 +7,4 @@ __pycache__/
 *.db-wal
 *.db-shm
 .pytest_cache/
+node_modules/
