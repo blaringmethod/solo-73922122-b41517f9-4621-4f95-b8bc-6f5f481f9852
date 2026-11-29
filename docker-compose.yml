@@ -1,0 +1,13 @@
+services:
+  darkroom-timer:
+    build: .
+    image: darkroom-strip-timer:latest
+    container_name: darkroom-timer
+    ports:
+      - "8000:8000"
+    volumes:
+      - strip-data:/data
+    restart: unless-stopped
+
+volumes:
+  strip-data:

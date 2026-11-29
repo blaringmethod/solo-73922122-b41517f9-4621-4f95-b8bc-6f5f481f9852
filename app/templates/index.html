@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暗房分格试条计时器</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>暗房分格试条计时器</h1>
+    <div id="clock" class="clock" title="服务器时间"></div>
+  </header>
+
+  <main>
+    <!-- 开晒前：填写 2~8 格目标秒数 -->
+    <section id="setup-view" class="card hidden">
+      <h2>开晒设置</h2>
+      <p class="hint">填写每一格的目标曝光秒数（2～8 格，正数，可小数）。保存后开始记录操作。</p>
+      <div class="row">
+        <label>格数
+          <input id="cell-count" type="number" min="2" max="8" step="1" value="4">
+        </label>
+        <button id="build-form" type="button">生成格表</button>
+      </div>
+      <div id="target-fields" class="target-fields"></div>
+      <div class="row">
+        <button id="save-strip" class="primary" type="button">保存并开晒</button>
+        <span id="setup-msg" class="msg"></span>
+      </div>
+    </section>
+
+    <!-- 计时台 -->
+    <section id="dash-view" class="card hidden">
+      <div class="lamp-row">
+        <span id="lamp" class="lamp off" aria-live="polite">灯灭</span>
+        <button id="btn-light" class="primary" type="button"></button>
+        <span class="hint">每次点击生成一个幂等令牌；网络重试 / 重复点击不会重复记账。</span>
+      </div>
+
+      <div id="advice" class="advice hidden" aria-live="polite"></div>
+
+      <h2>逐格状态</h2>
+      <div id="cells" class="cells"></div>
+
+      <h2>操作流水（按服务器受理时刻）</h2>
+      <ol id="event-log" class="event-log"></ol>
+
+      <div class="row">
+        <button id="btn-reset" type="button">重置试条（清空全部记录）</button>
+      </div>
+    </section>
+
+    <p id="toast" class="toast hidden"></p>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
